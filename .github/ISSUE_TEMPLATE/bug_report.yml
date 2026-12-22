@@ -1,0 +1,53 @@
+name: 问题报告
+description: 报告 skill 的文档、流程、安装器或校验器问题。
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请别在 issue 里粘贴令牌、私人数据或未公开的代码。安全问题请走 SECURITY.md 的私密渠道。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 发生了什么
+      description: 你期望怎样，实际怎样。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 用最小任务、输入或命令说明。若涉及子 agent，请说明你用的 harness。
+      placeholder: |
+        1. 输入 `/fanshoucuo ...`
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: fanshoucuo 版本或提交
+      placeholder: "0.1.0 / commit"
+    validations:
+      required: true
+  - type: input
+    id: harness
+    attributes:
+      label: Harness 与版本
+      placeholder: "DeepSeek Harness x.y.z / 其他"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关输出或证据
+      description: 可公开的命令输出、截图说明或文件位置。请先去掉敏感信息。
+    validations:
+      required: false
+  - type: textarea
+    id: tried
+    attributes:
+      label: 已经试过什么
+      validations:
+        required: false

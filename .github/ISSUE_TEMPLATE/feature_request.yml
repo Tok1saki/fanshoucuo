@@ -1,0 +1,41 @@
+name: 功能或改进建议
+description: 提一个新模式、判据、模板、适配或维护体验的改进。
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 遇到的问题
+      description: 现在哪个环节让判断不可靠、成本高或难维护？描述具体场景，而不只是想要一个功能名。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议的做法
+      description: 会改哪些模式、判据或文件？有没有更轻的替代？
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: 代价与边界
+      description: 会不会增加仪式、破坏显式调用边界、要求新依赖或只适用于某个 harness？
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: 主要涉及
+      options:
+        - 工作流或门禁
+        - 判据或复用证据
+        - 模板或交接
+        - DSH 适配
+        - 其他 harness 适配
+        - 安装器、校验器、测试
+        - 文档
+        - 其他
+    validations:
+      required: true
