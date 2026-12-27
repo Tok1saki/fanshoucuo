@@ -252,8 +252,8 @@ export function collectValidation(root = REPO_ROOT) {
       } else if (Array.from(data.description).length > DESCRIPTION_MAX) {
         errors.push(`SKILL.md: description exceeds ${DESCRIPTION_MAX} characters`);
       }
-      if (data['disable-model-invocation'] !== true) {
-        errors.push('SKILL.md: disable-model-invocation must be true (user-only entry boundary)');
+      if (data['disable-model-invocation'] !== false) {
+        errors.push('SKILL.md: disable-model-invocation must be false (dual entry: explicit /fanshoucuo plus authorized model loading)');
       }
       if (data['user-invocable'] !== true) {
         errors.push('SKILL.md: user-invocable must be true');

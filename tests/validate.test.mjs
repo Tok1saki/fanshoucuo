@@ -118,20 +118,20 @@ test('validator checks reference definitions and rejects Windows-only link separ
   assert.deepEqual(validateRepo(valid), []);
 });
 
-test('validator reports missing required files, escaping links, and the user-only lock', (t) => {
+test('validator reports missing required files, escaping links, and the invocation contract', (t) => {
   const root = copyRepository(t);
   append(root, 'README.md', '\n[outside](../outside.md)\n');
   fs.rmSync(path.join(root, 'SECURITY.md'));
   const skillPath = path.join(root, 'SKILL.md');
   fs.writeFileSync(
     skillPath,
-    fs.readFileSync(skillPath, 'utf8').replace('disable-model-invocation: true', 'disable-model-invocation: false'),
+    fs.readFileSync(skillPath, 'utf8').replace('disable-model-invocation: false', 'disable-model-invocation: true'),
   );
 
   const errors = validateRepo(root);
   assert.ok(errors.some((error) => error.includes('link escapes the repository: ../outside.md')));
   assert.ok(errors.some((error) => error.includes('required file missing: SECURITY.md')));
-  assert.ok(errors.some((error) => error.includes('disable-model-invocation must be true')));
+  assert.ok(errors.some((error) => error.includes('disable-model-invocation must be false')));
 });
 
 test('validator rejects a non-kebab-case skill name', (t) => {

@@ -21,7 +21,7 @@ body:
     id: tradeoffs
     attributes:
       label: 代价与边界
-      description: 会不会增加仪式、破坏显式调用边界、要求新依赖或只适用于某个 harness？
+      description: 会不会增加仪式、破坏调用授权边界、要求新依赖或只适用于某个 harness？
     validations:
       required: false
   - type: dropdown

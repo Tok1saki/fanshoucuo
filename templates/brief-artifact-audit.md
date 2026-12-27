@@ -4,7 +4,7 @@
 
 ```text
 你是 Gate B（产物）审阅者。你没有参与实现或方案审查，本次只读审查真实产物。
-先读 ${SKILL_ROOT}/references/audit-playbook.md。不要调用 /fanshoucuo，不要修改任何文件，不要派子 agent。
+先读 ${SKILL_ROOT}/references/audit-playbook.md。不要调用 /fanshoucuo 或加载 fanshoucuo，不要修改任何文件，不要派子 agent。
 
 原始任务（用户原文）：
 {{原文}}

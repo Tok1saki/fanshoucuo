@@ -26,3 +26,13 @@
 - 模型读到了入口规则，并遵守“只有命令没有任务时先问，不空转”。
 
 **没有证明**完整三道门流程、真实子 agent 派发、`disable-model-invocation` 下不会被自动选中，或其他 harness 的行为。那些仍按 [开发手册](development.md) 的检查单逐项验证；[DSH 适配](../adapters/dsh.md) 的调用格式以 harness 当前文档为准。
+
+## 2026-12-27 补充：0.2.0 按名加载实测
+
+- **Harness**：本机 DeepSeek Harness 桌面版（`D:\DeepSeek Harness\version` 为 `44.11.5`），Windows，Web GUI 会话。
+- **Skill**：fanshoucuo v0.2.0（`disable-model-invocation: false`、`user-invocable: true`），安装到 `D:\dsh-home\skills\fanshoucuo`。
+- **输入**：主 agent 在修复调用方式问题后的验证中，直接用 `skill` 工具按名 `fanshoucuo` 加载。
+- **观察**：加载成功，返回了 v0.2.0 的 SKILL.md 正文与 base directory `D:\dsh-home\skills\fanshoucuo`。
+- **边界**：这次只核实按名加载入口与返回内容，不算一次对某方案或产物的独立审计，也不替代完整流程验收。0.1.0 的显式 `/fanshoucuo` 注入行为未改动，但 0.2.0 未重跑完整冒烟。
+
+上方 2026-12-22 的记录只反映 0.1.0 当时的 `disable-model-invocation: true` 设置；0.2.0 已改为允许按名加载。

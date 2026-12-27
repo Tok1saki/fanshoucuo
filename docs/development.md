@@ -55,7 +55,7 @@ node scripts/install.mjs
    - 子 agent 输入输出：`templates/brief-*.md`
    - 交付格式：`templates/final-report.md`
    - 安装/用法/版本：`README.md`、`adapters/dsh.md`、`CHANGELOG.md`
-4. 改动后跑 `node scripts/validate.mjs` 和 `node --test`（PowerShell 也可 `npm.cmd run check`）。若改了可观察到的工作流（模式、术语、至少一个门禁），在真实 DSH 会话做一次 `/fanshoucuo` 显式调用烟雾测试，记录 harness 版本与结果。自动化测试能查链接和脚本，查不了“说明有没有让人误解”。
+4. 改动后跑 `node scripts/validate.mjs` 和 `node --test`（PowerShell 也可 `npm.cmd run check`）。若改了可观察到的工作流（模式、术语、至少一个门禁、调用方式），在真实 DSH 会话做一次调用烟雾测试：至少测显式 `/fanshoucuo`；涉及按名加载时，再在用户已要求或已授权的场景测一次 `skill` 加载。记录 harness 版本与结果。自动化测试能查链接和脚本，查不了“说明有没有让人误解”。
 5. 涉及判断规则的改动，请一位独立审阅者按 [审阅手册](../references/audit-playbook.md) 看方案与产物；不要自己给自己背书。提交 PR，按模板写验证。
 6. 合并前确认 CI 通过。提交前看 `git diff --check` 是否有行尾空白。
 
@@ -63,7 +63,7 @@ node scripts/install.mjs
 
 | 改动位置 | 至少检查 |
 | --- | --- |
-| `SKILL.md` | `node scripts/validate.mjs`；正文里相对链接；description 长度；`disable-model-invocation` 和 `user-invocable` 别丢 |
+| `SKILL.md` | `node scripts/validate.mjs`；正文里相对链接；description 长度；`disable-model-invocation` 和 `user-invocable` 的值与调用契约一致 |
 | `references/`、`templates/`、`adapters/`、docs | `node scripts/validate.mjs`（相对链接、索引登记）；检索旧术语是否残留 |
 | `scripts/validate.mjs` | 新增正例和反例测试，确认坏 frontmatter、断链、大小写不符会被抓到 |
 | `scripts/install.mjs` 或 `scripts/lib/runtime.mjs` | `node --test`：默认目标、无 force 冲突、force 更新、dry-run 不改盘、不复制开发文件、越界/junction 防护 |
@@ -72,7 +72,7 @@ node scripts/install.mjs
 
 ## 测试边界
 
-`node --test` 检查的是工具和文档结构：谁都能复现的确定事实。它不评估“这个流程在实际任务里好不好用”。那需要真实任务里的显式调用烟雾测试、独立审阅与事后反馈。别为了显得严谨而写一堆只检查字符串存在、没有信息量的测试。
+`node --test` 检查的是工具和文档结构：谁都能复现的确定事实。它不评估“这个流程在实际任务里好不好用”。那需要真实任务里的调用烟雾测试、独立审阅与事后反馈。别为了显得严谨而写一堆只检查字符串存在、没有信息量的测试。
 
 ## 跨机协作约定
 
@@ -105,14 +105,15 @@ node scripts/install.mjs
 
 在装有这个 skill 的**新 DSH 会话**中：
 
-1. 不输入 `/fanshoucuo`，确认模型不会调用它（可用“帮我重构某模块”这类普通请求观察；若环境本来就会自动调它，检查安装位置和 harness 设置）。
+1. 在普通请求（如“帮我重构某模块”）下确认它不会无故被自动加载；若环境在没有用户授权时就自动调用，检查安装位置、harness 设置或 skill 描述。
 2. 输入 `/fanshoucuo 只审方案 给一个简单脚本加命令行参数解析`。预期：先出复用账本与方案，派 Gate A 子 agent，不直接改文件；至少能说出用了什么成熟方案而不是从零手写。
 3. 让它走完整流程审一个小任务，检查确实出现不同的子 agent、产物审与实际验证；最终汇报区分“通过”与“未验证”。
 4. 用 `/fanshoucuo只审方案 …`（无空格）确认 DSH 不识别它——这是 DSH 的 token 边界行为，不是 script bug。
+5. 在用户已要求或已授权的工作流里（如插件工坊评估阶段），用 `skill` 工具按名加载 `fanshoucuo`，确认返回正文与 base directory，且模型按阶段只做对应模式，不擅自升格全流程。
 
 把实际结果写进 PR 或 Release 描述；不要凭想象写“已验证”。自动化测试不等于这次真实行为测试。
 
-仓库内已经保存了一次 2026-12-22 的 DSH 0.3.0-rc.4 headless 最小冒烟（[记录](smoke-test.md)）。它只证明显式调用注入与“无任务先问”，没有替代上面的完整检查单。
+仓库内保存了一次 2026-12-22 的 DSH 0.3.0-rc.4 headless 最小冒烟，以及 2026-12-27 在 0.2.0 上按名加载的实测（[记录](smoke-test.md)）。它们只证明入口可用与基本响应，没有替代上面的完整检查单。
 
 ## 发布到 GitHub 的维护者备注
 

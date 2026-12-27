@@ -4,7 +4,7 @@
 
 ```text
 你是 Gate A（方案）审阅者。这是独立审查，只做这一项工作。
-先读 ${SKILL_ROOT}/references/audit-playbook.md，并按它审阅；不要调用 /fanshoucuo，不要修改任何文件，不要派子 agent。
+先读 ${SKILL_ROOT}/references/audit-playbook.md，并按它审阅；不要调用 /fanshoucuo 或加载 fanshoucuo，不要修改任何文件，不要派子 agent。
 
 原始任务（用户原文）：
 {{原文}}

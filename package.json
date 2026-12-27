@@ -1,8 +1,8 @@
 {
   "name": "fanshoucuo-skill",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "反手搓（fanshoucuo）：显式调用、独立审查、主 agent 与子 agent 分工的 Agent Skill。",
+  "description": "反手搓（fanshoucuo）：支持显式调用与授权模型加载、独立审查、主 agent 与子 agent 分工的 Agent Skill。",
   "author": "Tok1saki",
   "license": "MIT",
   "type": "module",
